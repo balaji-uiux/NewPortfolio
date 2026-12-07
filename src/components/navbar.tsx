@@ -16,25 +16,35 @@ import { ImageAssets } from "../assets/imageAssets/image";
 import { navbarVariant } from "../utils/animationVariants";
 /**Animation Variants */
 import resumePDF from "../assets/Resume/Balaji_UIUX_Designer_Resume.pdf";
+import { useRole } from "../context/RoleContext";
 
 interface Props {
   window?: () => Window;
 }
 
 const drawerWidth = "100%";
-const navItems = ["About", "Projects", "Resume"];
 
 export default function DrawerAppBar(props: Props) {
   const { window } = props;
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const classes = siteStyles();
+  const { activeRole } = useRole();
+
+  const navItems =
+    activeRole === "video"
+      ? ["About", "Resume"]
+      : ["About", "Projects", "Resume"];
 
   const handleDrawerToggle = () => {
     setMobileOpen((prev) => !prev);
   };
 
   const handleNavClick = (id: string) => {
-    const section = document.getElementById(id.toLowerCase());
+    const targetId = id.toLowerCase();
+    if (targetId === "projects" && activeRole === "video") {
+      return;
+    }
+    const section = document.getElementById(targetId);
     if (section) {
       section.scrollIntoView({ behavior: "smooth" });
       setMobileOpen(false); // Close drawer on mobile
