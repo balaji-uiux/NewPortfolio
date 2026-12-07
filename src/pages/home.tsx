@@ -8,7 +8,7 @@ import HeroSection from "./Hero/heroSection";
 import Footer from "../components/footer";
 import AboutSection from "./About/aboutSection";
 import ProjectSection from "./Projects/projectSection";
-import VideoSection from "./VideoPortfolio/videoSection";
+// import VideoSection from "./VideoPortfolio/videoSection";
 import SectionTransition from "../components/SectionTransition";
 import { RoleProvider, useRole } from "../context/RoleContext";
 /**Sections */
